@@ -1,0 +1,190 @@
+/* ==========================================================
+   Cílindro - componentes: botões, painel, tabela, formulário, modal
+   ========================================================== */
+
+/* ---- Botões ---- */
+button {
+    padding: 7px 14px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--branco);
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, .25);
+    background: var(--verde-claro);
+    background: linear-gradient(to bottom, #6cc36c, var(--verde));
+    border: 1px solid var(--verde-escuro);
+    border-radius: var(--raio);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 1px 1px rgba(0, 0, 0, .1);
+    cursor: pointer;
+}
+
+button:hover { background: linear-gradient(to bottom, #62b862, var(--verde-escuro)); }
+button:active { box-shadow: inset 0 2px 4px rgba(0, 0, 0, .25); }
+button:focus-visible { outline: 2px solid #8cc9f0; outline-offset: 1px; }
+button:disabled { opacity: .55; cursor: wait; }
+
+button.sec {
+    color: var(--cinza-texto);
+    text-shadow: 0 1px 0 var(--branco);
+    background: linear-gradient(to bottom, #fdfdfd, #e6e9eb);
+    border-color: #c2c9cd;
+}
+button.sec:hover { background: linear-gradient(to bottom, #fff, #dde1e4); }
+
+button.perigo {
+    background: linear-gradient(to bottom, #e46b67, var(--vermelho));
+    border-color: var(--vermelho-escuro);
+}
+button.perigo:hover { background: linear-gradient(to bottom, #db5C58, var(--vermelho-escuro)); }
+
+button.mini { padding: 3px 9px; font-size: 12px; }
+
+/* ---- Painel (caixa branca) ---- */
+.panel {
+    background: var(--branco);
+    border: 1px solid var(--cinza-borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+}
+
+/* ---- Tabela de pacientes ---- */
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela th,
+.tabela td {
+    padding: 11px 16px;
+    text-align: left;
+    border-bottom: 1px solid #eceff0;
+}
+
+.tabela thead th {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--cinza-texto);
+    background: linear-gradient(to bottom, #fafbfb, #eef1f2);
+    border-bottom: 1px solid var(--cinza-borda);
+    text-shadow: 0 1px 0 var(--branco);
+}
+
+.tabela .linha { cursor: pointer; transition: background .15s; }
+.tabela .linha:nth-of-type(4n+1) { background: #fcfdfd; }
+.tabela .linha:hover,
+.tabela .linha:focus { background: var(--verde-bg); outline: none; }
+
+.tabela .linha td:first-child::before {
+    content: "\25B8";
+    display: inline-block;
+    width: 1.1em;
+    color: var(--cinza-claro);
+}
+
+.tabela .linha.aberta { background: var(--verde-bg); font-weight: 600; }
+.tabela .linha.aberta td:first-child::before { content: "\25BE"; color: var(--verde); }
+
+.tabela .detalhes td {
+    padding: 0;
+    background: #f7f9f9;
+    box-shadow: inset 0 3px 4px -3px rgba(0, 0, 0, .15);
+}
+
+.detalhes-box {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 18px 20px 18px 36px;
+}
+
+.detalhes-box img {
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+    border: 3px solid var(--branco);
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+}
+
+.detalhes-box > div > div { margin-bottom: 4px; }
+.detalhes-box strong { color: var(--cinza-texto); }
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* ---- Formulários ---- */
+label {
+    display: block;
+    margin-bottom: 14px;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--cinza-texto);
+}
+
+input,
+textarea {
+    padding: 7px 9px;
+    font: inherit;
+    font-weight: 400;
+    color: var(--texto);
+    background: var(--branco);
+    border: 1px solid #c2c9cd;
+    border-radius: var(--raio);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .08);
+    transition: border-color .15s, box-shadow .15s;
+}
+
+label input,
+label textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #66afe9;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .08), 0 0 6px rgba(102, 175, 233, .6);
+}
+
+.form-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 20px -24px -20px;
+    padding: 14px 24px;
+    background: #f5f6f7;
+    border-top: 1px solid var(--cinza-borda);
+}
+
+/* ---- Modal ---- */
+dialog {
+    width: min(440px, 92vw);
+    max-height: 92vh;
+    padding: 20px 24px;
+    color: var(--texto);
+    background: var(--branco);
+    border: 1px solid rgba(0, 0, 0, .3);
+    border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .4);
+}
+
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+
+dialog h2 {
+    margin: -20px -24px 18px;
+    padding: 14px 24px;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--branco);
+    background: linear-gradient(to bottom, #34495e, var(--azul-menu-2));
+    border-radius: 5px 5px 0 0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}

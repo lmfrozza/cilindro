@@ -1,0 +1,112 @@
+/* ==========================================================
+   Cílindro - layout: cabeçalho, faixa de título, conteúdo e rodapé
+   ========================================================== */
+
+.container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ---- Cabeçalho ---- */
+.site-header {
+    background: var(--azul-menu);
+    background: linear-gradient(to bottom, #34495e, var(--azul-menu-2));
+    border-bottom: 3px solid var(--verde);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .3);
+}
+
+.site-header .container {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.brand .logo { display: block; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4)); }
+
+.brand-name {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    color: var(--branco);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+}
+
+.brand-slogan {
+    margin-left: 6px;
+    padding-left: 14px;
+    border-left: 1px solid rgba(255, 255, 255, .2);
+    font-size: 13px;
+    font-style: italic;
+    color: #aebdca;
+}
+
+/* ---- Faixa de título da página ---- */
+.page-head {
+    background: var(--branco);
+    border-bottom: 1px solid var(--cinza-borda);
+    box-shadow: inset 0 -8px 12px -10px rgba(0, 0, 0, .12);
+}
+
+.page-head .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-top: 22px;
+    padding-bottom: 18px;
+}
+
+.page-head h1 {
+    margin: 0;
+    font-size: 28px;
+    color: var(--azul-menu);
+}
+
+.breadcrumb {
+    margin: 0 0 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+/* ---- Conteúdo ---- */
+.site-main {
+    min-height: calc(100vh - 260px);
+    padding-top: 24px;
+    padding-bottom: 40px;
+}
+
+#status {
+    margin: 0 0 14px;
+    color: var(--cinza-claro);
+    font-style: italic;
+}
+
+#status:empty { display: none; }
+
+/* ---- Rodapé ---- */
+.site-footer {
+    padding: 18px 0;
+    background: var(--azul-menu-2);
+    color: #8c9ba8;
+    font-size: 12px;
+    text-align: center;
+    border-top: 1px solid #000;
+}
+
+.site-footer strong { color: #cfd8df; }
+
+@media (max-width: 640px) {
+    .brand-slogan { display: none; }
+    .page-head .container { flex-direction: column; align-items: flex-start; }
+}

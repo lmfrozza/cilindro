@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano alimentar | Cílindro</title>
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/plano.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="index.html">
+                <svg class="logo" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M4 8v16c0 2.8 5 5 12 5s12-2.2 12-5V8z" fill="#3c9d4e"/>
+                    <path d="M4 8v16c0 2.8 5 5 12 5V8z" fill="#2b7a3a" opacity=".45"/>
+                    <ellipse cx="16" cy="8" rx="12" ry="5" fill="#9be0a8"/>
+                </svg>
+                <span class="brand-name">Cílindro</span>
+            </a>
+            <span class="brand-slogan">Gestão nutricional sem arestas.</span>
+        </div>
+    </header>
+
+    <div class="page-head">
+        <div class="container">
+            <div>
+                <p class="breadcrumb"><a href="index.html">&larr; Pacientes</a></p>
+                <h1 id="titulo">Plano alimentar</h1>
+            </div>
+            <button id="btn-novo" type="button" hidden>+ Novo plano</button>
+        </div>
+    </div>
+
+    <main class="container site-main">
+        <p id="status"></p>
+        <div id="planos"></div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <strong>Cílindro</strong> &middot; Gestão nutricional sem arestas. &middot; &copy; 2026
+        </div>
+    </footer>
+
+    <dialog id="dlg">
+        <form id="form" method="dialog">
+            <h2 id="dlg-titulo">Novo plano</h2>
+            <label>Objetivo
+                <input name="Objetivo" required placeholder="Ex.: Emagrecimento, ganho de massa...">
+            </label>
+
+            <fieldset>
+                <legend>Metas diárias</legend>
+                <div id="metas"></div>
+                <button type="button" id="add-meta" class="sec mini">+ Meta</button>
+            </fieldset>
+
+            <fieldset>
+                <legend>Refeições</legend>
+                <div id="refeicoes"></div>
+                <button type="button" id="add-refeicao" class="sec mini">+ Refeição</button>
+            </fieldset>
+
+            <div class="form-acoes">
+                <button type="button" id="btn-cancelar" class="sec">Cancelar</button>
+                <button type="submit" id="btn-salvar">Salvar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module" src="../scripts/plano-app.js"></script>
+</body>
+</html>

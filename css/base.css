@@ -1,0 +1,46 @@
+/* ==========================================================
+   Cílindro - base: variáveis, reset e tipografia
+   ========================================================== */
+
+:root {
+    --verde:        #3c9d4e;
+    --verde-claro:  #5cb85c;
+    --verde-escuro: #2b7a3a;
+    --verde-bg:     #eaf5ec;
+    --azul-menu:    #2c3e50;
+    --azul-menu-2:  #1f2d3a;
+    --vermelho:     #d9534f;
+    --vermelho-escuro: #b9403c;
+    --cinza-bg:     #ecf0f1;
+    --cinza-borda:  #d5dbdd;
+    --cinza-texto:  #4a5560;
+    --cinza-claro:  #8a959e;
+    --texto:        #2c3338;
+    --branco:       #fff;
+    --sombra:       0 1px 3px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .08);
+    --raio:         4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--texto);
+    background: var(--cinza-bg);
+}
+
+h1, h2, h3, h4 {
+    margin: 0 0 .5em;
+    font-weight: 300;
+    line-height: 1.2;
+}
+
+a { color: var(--verde-escuro); }
+a:hover { color: var(--verde); }
+
+[hidden] { display: none !important; }

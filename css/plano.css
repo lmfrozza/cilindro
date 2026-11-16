@@ -1,0 +1,123 @@
+/* ==========================================================
+   Cílindro - página de plano alimentar
+   ========================================================== */
+
+/* ---- Lista de planos ---- */
+details.plano {
+    margin-bottom: 14px;
+    background: var(--branco);
+    border: 1px solid var(--cinza-borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+}
+
+details.plano > summary {
+    padding: 13px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--azul-menu);
+    background: linear-gradient(to bottom, #fafbfb, #eef1f2);
+    cursor: pointer;
+    list-style: none;
+    text-shadow: 0 1px 0 var(--branco);
+}
+
+details.plano > summary::-webkit-details-marker { display: none; }
+
+details.plano > summary::before {
+    content: "\25B8";
+    display: inline-block;
+    width: 1.2em;
+    color: var(--cinza-claro);
+}
+
+details.plano[open] > summary {
+    background: var(--verde-bg);
+    border-bottom: 1px solid var(--cinza-borda);
+}
+
+details.plano[open] > summary::before { content: "\25BE"; color: var(--verde); }
+
+.plano-corpo { padding: 6px 20px 18px; }
+
+.plano-corpo h3 {
+    margin: 18px 0 8px;
+    padding-bottom: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    color: var(--verde-escuro);
+    border-bottom: 1px solid #e3e8ea;
+}
+
+.metas { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.meta {
+    padding: 4px 12px;
+    font-weight: 600;
+    color: var(--verde-escuro);
+    background: var(--verde-bg);
+    border: 1px solid #bfdcc4;
+    border-radius: 14px;
+}
+
+.refeicao {
+    margin-bottom: 10px;
+    padding: 6px 14px;
+    background: #f7f9f9;
+    border: 1px solid #e3e8ea;
+    border-left: 4px solid var(--verde);
+    border-radius: var(--raio);
+}
+
+.refeicao h4 { margin: 4px 0; font-size: 15px; font-weight: 600; color: var(--azul-menu); }
+.refeicao ul { margin: 2px 0 8px; padding-left: 20px; }
+
+.vazio { margin: 4px 0; color: var(--cinza-claro); font-style: italic; }
+
+/* ---- Formulário do plano (modal mais largo) ---- */
+#dlg { width: min(660px, 94vw); }
+
+fieldset {
+    margin: 0 0 16px;
+    padding: 10px 14px 12px;
+    background: #fafbfb;
+    border: 1px solid var(--cinza-borda);
+    border-radius: var(--raio);
+}
+
+legend {
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--verde-escuro);
+}
+
+.linha-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.linha-form input { flex: 1; min-width: 0; }
+.linha-form input.curto { flex: 0 0 110px; }
+
+.refeicao-form {
+    margin-bottom: 10px;
+    padding: 10px;
+    background: var(--branco);
+    border: 1px dashed #b5bdc2;
+    border-radius: var(--raio);
+}
+
+.refeicao-form .itens { margin: 6px 0 6px 18px; }
+
+@media (max-width: 640px) {
+    .linha-form { flex-wrap: wrap; }
+    .linha-form input.curto { flex: 1 1 90px; }
+}

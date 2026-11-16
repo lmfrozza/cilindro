@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes | Cílindro</title>
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="index.html">
+                <svg class="logo" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M4 8v16c0 2.8 5 5 12 5s12-2.2 12-5V8z" fill="#3c9d4e"/>
+                    <path d="M4 8v16c0 2.8 5 5 12 5V8z" fill="#2b7a3a" opacity=".45"/>
+                    <ellipse cx="16" cy="8" rx="12" ry="5" fill="#9be0a8"/>
+                </svg>
+                <span class="brand-name">Cílindro</span>
+            </a>
+            <span class="brand-slogan">Gestão nutricional sem arestas.</span>
+        </div>
+    </header>
+
+    <div class="page-head">
+        <div class="container">
+            <h1>Pacientes</h1>
+            <button id="btn-novo" type="button">+ Novo paciente</button>
+        </div>
+    </div>
+
+    <main class="container site-main">
+        <p id="status"></p>
+        <div class="panel">
+            <table class="tabela">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Endereço</th>
+                        <th>Data de criação</th>
+                    </tr>
+                </thead>
+                <tbody id="pacientes-body"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <strong>Cílindro</strong> &middot; Gestão nutricional sem arestas. &middot; &copy; 2026
+        </div>
+    </footer>
+
+    <dialog id="dlg">
+        <form id="form" method="dialog">
+            <h2 id="dlg-titulo">Novo paciente</h2>
+            <label>Nome
+                <input name="name" required>
+            </label>
+            <label>Endereço
+                <input name="city" required>
+            </label>
+            <label>URL da foto (opcional)
+                <input name="avatar" type="url">
+            </label>
+            <label>Preferência de pagamento
+                <input name="preferenciadepagamento" list="formas-pagamento">
+                <datalist id="formas-pagamento">
+                    <option value="Pix"></option>
+                    <option value="Cartão de crédito"></option>
+                    <option value="Cartão de débito"></option>
+                    <option value="Dinheiro"></option>
+                    <option value="Boleto"></option>
+                </datalist>
+            </label>
+            <label>Observações
+                <textarea name="Obs" rows="3"></textarea>
+            </label>
+            <div class="form-acoes">
+                <button type="button" id="btn-cancelar" class="sec">Cancelar</button>
+                <button type="submit" id="btn-salvar">Salvar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module" src="../scripts/app.js"></script>
+</body>
+</html>
