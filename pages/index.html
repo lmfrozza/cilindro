@@ -63,7 +63,13 @@
                 <input name="city" required>
             </label>
             <label>URL da foto (opcional)
-                <input name="avatar" type="url">
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <input name="avatar" type="text" placeholder="Selecione uma foto..." readonly>
+                <button type="button" id="btn-escolher-foto" class="sec">
+                    Procurar
+                </button>
+            </div>
+            <input type="file" id="arquivo-foto" accept="image/png, image/jpeg, image/webp" hidden>
             </label>
             <label>Preferência de pagamento
                 <input name="preferenciadepagamento" list="formas-pagamento">

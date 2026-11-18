@@ -8,6 +8,32 @@ const dlg = document.getElementById("dlg");
 const form = document.getElementById("form");
 const dlgTitulo = document.getElementById("dlg-titulo");
 const btnSalvar = document.getElementById("btn-salvar");
+const arquivoFoto = document.getElementById("arquivo-foto");
+const btnEscolherFoto = document.getElementById("btn-escolher-foto");
+
+btnEscolherFoto.addEventListener("click", () => {
+    arquivoFoto.click();
+});
+
+arquivoFoto.addEventListener("change", () => {
+    const arquivo = arquivoFoto.files[0];
+
+    if (!arquivo) return;
+
+    if (arquivo.size > 1024 * 1024) {
+        alert("Escolha uma imagem de até 1 MB.");
+        arquivoFoto.value = "";
+        return;
+    }
+
+    const leitor = new FileReader();
+
+    leitor.onload = () => {
+        form.elements.avatar.value = leitor.result;
+    };
+
+    leitor.readAsDataURL(arquivo);
+});
 
 let editando = null; // Paciente em edição, ou null ao criar
 const abertos = new Set(); // ids com detalhes expandidos
