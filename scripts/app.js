@@ -37,6 +37,7 @@ arquivoFoto.addEventListener("change", () => {
 
 let editando = null; // Paciente em edição, ou null ao criar
 const abertos = new Set(); // ids com detalhes expandidos
+let pacientesCarregados = [];
 
 function formatDate(iso) {
     const d = new Date(iso);
@@ -125,13 +126,26 @@ function renderPaciente(p) {
     tbody.append(row, detail);
 }
 
+function exibirPacientes(lista) {
+    tbody.replaceChildren();
+
+    lista.forEach(renderPaciente);
+
+    if (lista.length === 0) {
+        status.textContent = pacientesCarregados.length === 0
+            ? "Nenhum paciente cadastrado."
+            : "Nenhum paciente encontrado.";
+    } else {
+        status.textContent = "";
+    }
+}
+
 async function load() {
     status.textContent = "Carregando...";
+
     try {
-        const pacientes = await controller.getPacients();
-        tbody.replaceChildren();
-        pacientes.forEach(renderPaciente);
-        status.textContent = pacientes.length ? "" : "Nenhum paciente cadastrado.";
+        pacientesCarregados = await controller.getPacients();
+        exibirPacientes(pacientesCarregados);
     } catch (err) {
         status.textContent = "Erro ao carregar pacientes: " + err.message;
     }
@@ -186,5 +200,16 @@ form.addEventListener("submit", async e => {
 
 document.getElementById("btn-novo").addEventListener("click", () => abrirForm());
 document.getElementById("btn-cancelar").addEventListener("click", () => dlg.close());
+
+
+document.getElementById("buscar-paciente").addEventListener("input", e => {
+    const termo = e.target.value.trim().toLocaleLowerCase("pt-BR");
+
+    const filtrados = pacientesCarregados.filter(p =>
+        (p.name || "").toLocaleLowerCase("pt-BR").includes(termo)
+    );
+
+    exibirPacientes(filtrados);
+});
 
 load();
