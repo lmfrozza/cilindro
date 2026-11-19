@@ -126,12 +126,14 @@ function renderPaciente(p) {
     tbody.append(row, detail);
 }
 
-function exibirPacientes(lista) {
+function exibirPacientes(lista, mensagem = "") {
     tbody.replaceChildren();
 
     lista.forEach(renderPaciente);
 
-    if (lista.length === 0) {
+    if (mensagem) {
+        status.textContent = mensagem;
+    } else if (lista.length === 0) {
         status.textContent = pacientesCarregados.length === 0
             ? "Nenhum paciente cadastrado."
             : "Nenhum paciente encontrado.";
@@ -140,12 +142,12 @@ function exibirPacientes(lista) {
     }
 }
 
-async function load() {
-    status.textContent = "Carregando...";
+async function load(mensagem = "") {
+    status.textContent = "Carregando pacientes...";
 
     try {
         pacientesCarregados = await controller.getPacients();
-        exibirPacientes(pacientesCarregados);
+        exibirPacientes(pacientesCarregados, mensagem);
     } catch (err) {
         status.textContent = "Erro ao carregar pacientes: " + err.message;
     }
@@ -165,34 +167,54 @@ function abrirForm(paciente = null) {
 
 async function excluir(p) {
     if (!confirm(`Excluir o paciente "${p.name}"?`)) return;
+
     try {
         await controller.deletePacient(p.id);
+
         abertos.delete(p.id);
-        await load();
+
+        await load("Paciente excluído com sucesso!");
+
     } catch (err) {
-        alert("Erro ao excluir: " + err.message);
+        status.textContent = "Erro ao excluir paciente: " + err.message;
     }
 }
 
 form.addEventListener("submit", async e => {
     e.preventDefault();
+
     const f = form.elements;
+
+    const mensagem = editando
+        ? "Paciente atualizado com sucesso!"
+        : "Paciente cadastrado com sucesso!";
+
     const dados = new Paciente(
-        editando?.createdAt, f.name.value.trim(), f.avatar.value.trim(),
-        f.city.value.trim(), editando?.id,
-        f.preferenciadepagamento.value.trim(), f.Obs.value.trim()
+        editando?.createdAt,
+        f.name.value.trim(),
+        f.avatar.value.trim(),
+        f.city.value.trim(),
+        editando?.id,
+        f.preferenciadepagamento.value.trim(),
+        f.Obs.value.trim()
     );
+
     btnSalvar.disabled = true;
+
     try {
         if (editando) {
             await controller.updatePacient(dados);
         } else {
             await controller.createPacient(dados);
         }
+
         dlg.close();
-        await load();
+
+        await load(mensagem);
+
     } catch (err) {
-        alert("Erro ao salvar: " + err.message);
+        status.textContent = "Erro ao salvar paciente: " + err.message;
+
     } finally {
         btnSalvar.disabled = false;
     }
