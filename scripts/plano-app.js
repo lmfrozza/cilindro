@@ -12,6 +12,7 @@ const dlg = document.getElementById("dlg");
 const form = document.getElementById("form");
 const dlgTitulo = document.getElementById("dlg-titulo");
 const btnSalvar = document.getElementById("btn-salvar");
+const erroForm = document.getElementById("erro-form");
 const metasBox = document.getElementById("metas");
 const refeicoesBox = document.getElementById("refeicoes");
 
@@ -27,8 +28,14 @@ function el(tag, props = {}, ...children) {
     return node;
 }
 
-function button(text, className, onClick) {
-    return el("button", { type: "button", textContent: text, className: className || "", onclick: onClick });
+function button(text, className, onClick, label) {
+    return el("button", {
+        type: "button",
+        textContent: text,
+        className: className || "",
+        onclick: onClick,
+        ariaLabel: label ?? null,
+    });
 }
 
 function formatDate(iso) {
@@ -88,13 +95,18 @@ function renderPlano(plano) {
     lista.append(details);
 }
 
-async function load() {
+async function load(mensagem = "") {
     status.textContent = "Carregando...";
     try {
         const planos = await controller.getPlanos(pacienteId);
         lista.replaceChildren();
         planos.forEach(renderPlano);
-        status.textContent = planos.length ? "" : "Este paciente ainda não tem plano alimentar.";
+
+        if (mensagem) {
+            status.textContent = mensagem;
+        } else {
+            status.textContent = planos.length ? "" : "Este paciente ainda não tem plano alimentar.";
+        }
     } catch (err) {
         status.textContent = "Erro ao carregar planos: " + err.message;
     }
@@ -104,19 +116,19 @@ async function load() {
 
 function metaRow(m = {}) {
     const row = el("div", { className: "linha-form" },
-        el("input", { name: "meta-nome", placeholder: "Meta (ex.: Calorias)", value: m.nome ?? "" }),
-        el("input", { name: "meta-valor", className: "curto", placeholder: "Valor", value: m.valor ?? "" }),
-        el("input", { name: "meta-unidade", className: "curto", placeholder: "Unidade", value: m.unidade ?? "" }),
-        button("✕", "perigo mini", () => row.remove())
+        el("input", { name: "meta-nome", ariaLabel: "Nome da meta", placeholder: "Meta (ex.: Calorias)", value: m.nome ?? "" }),
+        el("input", { name: "meta-valor", ariaLabel: "Valor da meta", className: "curto", placeholder: "Valor", value: m.valor ?? "" }),
+        el("input", { name: "meta-unidade", ariaLabel: "Unidade da meta", className: "curto", placeholder: "Unidade", value: m.unidade ?? "" }),
+        button("Remover", "perigo mini", () => row.remove(), "Remover meta")
     );
     return row;
 }
 
 function itemRow(i = {}) {
     const row = el("div", { className: "linha-form" },
-        el("input", { name: "item-alimento", placeholder: "Alimento", value: i.alimento ?? "" }),
-        el("input", { name: "item-quantidade", className: "curto", placeholder: "Quantidade", value: i.quantidade ?? "" }),
-        button("✕", "perigo mini", () => row.remove())
+        el("input", { name: "item-alimento", ariaLabel: "Alimento", placeholder: "Alimento", value: i.alimento ?? "" }),
+        el("input", { name: "item-quantidade", ariaLabel: "Quantidade", className: "curto", placeholder: "Quantidade", value: i.quantidade ?? "" }),
+        button("Remover", "perigo mini", () => row.remove(), "Remover item")
     );
     return row;
 }
@@ -127,9 +139,9 @@ function refeicaoRow(r = {}) {
 
     const bloco = el("div", { className: "refeicao-form" },
         el("div", { className: "linha-form" },
-            el("input", { name: "ref-nome", placeholder: "Refeição (ex.: Café da manhã)", value: r.nome ?? "" }),
-            el("input", { name: "ref-horario", type: "time", className: "curto", value: r.horario ?? "" }),
-            button("✕", "perigo mini", () => bloco.remove())
+            el("input", { name: "ref-nome", ariaLabel: "Nome da refeição", placeholder: "Refeição (ex.: Café da manhã)", value: r.nome ?? "" }),
+            el("input", { name: "ref-horario", ariaLabel: "Horário da refeição", type: "time", className: "curto", value: r.horario ?? "" }),
+            button("Remover", "perigo mini", () => bloco.remove(), "Remover refeição")
         ),
         itens,
         button("+ Item", "sec mini", () => itens.append(itemRow()))
@@ -159,10 +171,64 @@ function coletar() {
     return { MetaDiarias, refeicoes };
 }
 
+// ---------- validação ----------
+
+function campo(root, name) {
+    return root.querySelector(`[name="${name}"]`);
+}
+
+function invalido(input, mensagem) {
+    input.setCustomValidity(mensagem);
+    input.reportValidity();
+    input.addEventListener("input", () => input.setCustomValidity(""), { once: true });
+    return false;
+}
+
+function validar() {
+    const objetivo = form.elements.Objetivo;
+    if (!objetivo.value.trim()) return invalido(objetivo, "Informe o objetivo do plano.");
+
+    for (const row of metasBox.children) {
+        const preenchida = ["meta-nome", "meta-valor", "meta-unidade"].some(n => val(row, n));
+        if (!preenchida) continue; 
+
+        if (!val(row, "meta-nome")) {
+            return invalido(campo(row, "meta-nome"), "Informe o nome da meta.");
+        }
+
+        const valor = val(row, "meta-valor");
+        const numero = Number(valor.replace(",", "."));
+        if (valor && (isNaN(numero) || numero < 0)) {
+            return invalido(campo(row, "meta-valor"), "Informe o valor da meta com números (ex.: 2000).");
+        }
+    }
+
+    for (const bloco of refeicoesBox.children) {
+        const linhas = [...bloco.querySelectorAll(".itens > .linha-form")];
+        const temConteudo = val(bloco, "ref-horario") ||
+            linhas.some(row => val(row, "item-alimento") || val(row, "item-quantidade"));
+
+        if (!val(bloco, "ref-nome")) {
+            if (!temConteudo) continue; // refeição vazia é descartada em coletar()
+            return invalido(campo(bloco, "ref-nome"), "Informe o nome da refeição.");
+        }
+
+        for (const row of linhas) {
+            if (val(row, "item-quantidade") && !val(row, "item-alimento")) {
+                return invalido(campo(row, "item-alimento"), "Informe o alimento.");
+            }
+        }
+    }
+
+    return true;
+}
+
 function abrirForm(plano = null) {
     editando = plano;
     dlgTitulo.textContent = plano ? "Editar plano" : "Novo plano";
     form.reset();
+    erroForm.textContent = "";
+    form.elements.Objetivo.setCustomValidity("");
     metasBox.replaceChildren();
     refeicoesBox.replaceChildren();
     form.elements.Objetivo.value = plano?.Objetivo ?? "";
@@ -171,25 +237,44 @@ function abrirForm(plano = null) {
     dlg.showModal();
 }
 
+let excluindo = false;
+
 async function excluir(plano) {
+    if (excluindo) return;
     if (!confirm(`Excluir o plano "${plano.Objetivo}"?`)) return;
+
+    excluindo = true;
+    status.textContent = "Excluindo plano...";
+
     try {
         await controller.deletePlano(pacienteId, plano.id);
         abertos.delete(plano.id);
-        await load();
+        await load("Plano excluído com sucesso!");
     } catch (err) {
-        alert("Erro ao excluir: " + err.message);
+        status.textContent = "Erro ao excluir plano: " + err.message;
+    } finally {
+        excluindo = false;
     }
 }
 
 form.addEventListener("submit", async e => {
     e.preventDefault();
+    if (!validar()) return;
+
+    const mensagem = editando
+        ? "Plano atualizado com sucesso!"
+        : "Plano cadastrado com sucesso!";
+
     const { MetaDiarias, refeicoes } = coletar();
     const plano = new PlanoAlimentar(
         editando?.createdAt, form.elements.Objetivo.value.trim(),
         MetaDiarias, refeicoes, editando?.id, pacienteId
     );
+
+    erroForm.textContent = "";
     btnSalvar.disabled = true;
+    btnSalvar.textContent = "Salvando...";
+
     try {
         if (editando) {
             await controller.updatePlano(pacienteId, plano);
@@ -197,11 +282,12 @@ form.addEventListener("submit", async e => {
             await controller.createPlano(pacienteId, plano);
         }
         dlg.close();
-        await load();
+        await load(mensagem);
     } catch (err) {
-        alert("Erro ao salvar: " + err.message);
+        erroForm.textContent = "Erro ao salvar: " + err.message;
     } finally {
         btnSalvar.disabled = false;
+        btnSalvar.textContent = "Salvar";
     }
 });
 

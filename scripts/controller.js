@@ -1,18 +1,35 @@
 import { Paciente } from "./paciente.js";
 import { PlanoAlimentar } from "./planoalimentar.js";
 
+
+function mensagemDeErro(status) {
+    if (status === 404) return "Registro não encontrado (erro 404).";
+    if (status === 429) return "Muitas requisições em pouco tempo (erro 429). Aguarde um instante.";
+    if (status >= 500) return `O servidor está indisponível (erro ${status}). Tente novamente em instantes.`;
+    return `Erro na API: ${status}`;
+}
+
 class ClientController {
     constructor(mockkey, apipath) {
         this.url = `https://${mockkey}.mockapi.io${apipath}/paciente`;
     }
 
     async #request(path = "", options = {}) {
-        const response = await fetch(`${this.url}${path}`, {
-            headers: { "Content-Type": "application/json" },
-            ...options,
-        });
+        let response;
+
+        try {
+            response = await fetch(`${this.url}${path}`, {
+                headers: { "Content-Type": "application/json" },
+                ...options,
+            });
+        } catch {
+            throw new Error("Não foi possível conectar ao servidor. Verifique sua internet e tente novamente.");
+        }
+
         if (!response.ok) {
-            throw new Error(`Erro na API: ${response.status}`);
+            const erro = new Error(mensagemDeErro(response.status));
+            erro.status = response.status;
+            throw erro;
         }
         return await response.json();
     }
@@ -54,8 +71,13 @@ class ClientController {
     // ---- Plano alimentar (sub-recurso do paciente) ----
 
     async getPlanos(pacienteId) {
-        const data = await this.#request(`/${pacienteId}/planoalimentar`);
-        return data.map(PlanoAlimentar.fromJson);
+        try {
+            const data = await this.#request(`/${pacienteId}/planoalimentar`);
+            return data.map(PlanoAlimentar.fromJson);
+        } catch (err) {
+            if (err.status === 404) return [];
+            throw err;
+        }
     }
 
     async createPlano(pacienteId, plano) {

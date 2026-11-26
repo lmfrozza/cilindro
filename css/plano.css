@@ -25,6 +25,8 @@ details.plano > summary {
 
 details.plano > summary::-webkit-details-marker { display: none; }
 
+details.plano > summary:focus-visible { outline: 2px solid #1a6fb5; outline-offset: -2px; }
+
 details.plano > summary::before {
     content: "\25B8";
     display: inline-block;
@@ -120,4 +122,28 @@ legend {
 @media (max-width: 640px) {
     .linha-form { flex-wrap: wrap; }
     .linha-form input.curto { flex: 1 1 90px; }
+}
+
+
+/* Grid de planos do paciente. */
+#planos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+details.plano {
+    margin-bottom: 0;
+    min-width: 0;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+details.plano:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
+}
+
+@media (max-width: 700px) {
+    #planos { grid-template-columns: 1fr; }
 }

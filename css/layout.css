@@ -92,7 +92,7 @@
     font-style: italic;
 }
 
-#status:empty { display: none; }
+#status:empty { margin: 0; }
 
 /* ---- Rodapé ---- */
 .site-footer {

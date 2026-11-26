@@ -10,16 +10,16 @@ button {
     color: var(--branco);
     text-shadow: 0 -1px 0 rgba(0, 0, 0, .25);
     background: var(--verde-claro);
-    background: linear-gradient(to bottom, #6cc36c, var(--verde));
-    border: 1px solid var(--verde-escuro);
+    background: linear-gradient(to bottom, var(--verde-escuro), #25703a);
+    border: 1px solid #1d5c2f;
     border-radius: var(--raio);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 1px 1px rgba(0, 0, 0, .1);
     cursor: pointer;
 }
 
-button:hover { background: linear-gradient(to bottom, #62b862, var(--verde-escuro)); }
+button:hover { background: linear-gradient(to bottom, #25703a, #1f5f31); }
 button:active { box-shadow: inset 0 2px 4px rgba(0, 0, 0, .25); }
-button:focus-visible { outline: 2px solid #8cc9f0; outline-offset: 1px; }
+button:focus-visible { outline: 2px solid #1a6fb5; outline-offset: 1px; }
 button:disabled { opacity: .55; cursor: wait; }
 
 button.sec {
@@ -31,10 +31,10 @@ button.sec {
 button.sec:hover { background: linear-gradient(to bottom, #fff, #dde1e4); }
 
 button.perigo {
-    background: linear-gradient(to bottom, #e46b67, var(--vermelho));
-    border-color: var(--vermelho-escuro);
+    background: linear-gradient(to bottom, #c9302c, #b02a26);
+    border-color: #96221f;
 }
-button.perigo:hover { background: linear-gradient(to bottom, #db5C58, var(--vermelho-escuro)); }
+button.perigo:hover { background: linear-gradient(to bottom, #b02a26, #96221f); }
 
 button.mini { padding: 3px 9px; font-size: 12px; }
 
@@ -74,7 +74,9 @@ button.mini { padding: 3px 9px; font-size: 12px; }
 .tabela .linha { cursor: pointer; transition: background .15s; }
 .tabela .linha:nth-of-type(4n+1) { background: #fcfdfd; }
 .tabela .linha:hover,
-.tabela .linha:focus { background: var(--verde-bg); outline: none; }
+.tabela .linha:focus { background: var(--verde-bg); }
+.tabela .linha:focus-visible { outline: 2px solid #1a6fb5; outline-offset: -2px; }
+
 
 .tabela .linha td:first-child::before {
     content: "\25B8";
@@ -149,8 +151,8 @@ label textarea {
 
 input:focus,
 textarea:focus {
-    outline: none;
-    border-color: #66afe9;
+    outline: 2px solid #1a6fb5;
+    border-color: #1a6fb5;
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, .08), 0 0 6px rgba(102, 175, 233, .6);
 }
 
@@ -163,6 +165,18 @@ textarea:focus {
     background: #f5f6f7;
     border-top: 1px solid var(--cinza-borda);
 }
+
+.campo-foto { margin-bottom: 14px; }
+.campo-foto label { margin-bottom: 4px; }
+.campo-foto-linha { display: flex; gap: 8px; align-items: center; }
+.campo-foto-linha input { flex: 1; min-width: 0; }
+
+.erro-form {
+    margin: 0 0 12px;
+    color: #b02a26;
+    font-weight: 600;
+}
+.erro-form:empty { margin: 0; }
 
 /* ---- Modal ---- */
 dialog {

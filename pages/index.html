@@ -1,80 +1,51 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pacientes | Cílindro</title>
-
+    <title>Cílindro | Gestão nutricional</title>
     <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
 </head>
-
 <body>
     <header class="site-header">
         <div class="container">
-            <a class="brand" href="index.html">
+            <a class="brand" href="index.html" aria-label="Cílindro - página inicial">
                 <svg class="logo" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
                     <path d="M4 8v16c0 2.8 5 5 12 5s12-2.2 12-5V8z" fill="#3c9d4e"/>
                     <path d="M4 8v16c0 2.8 5 5 12 5V8z" fill="#2b7a3a" opacity=".45"/>
                     <ellipse cx="16" cy="8" rx="12" ry="5" fill="#9be0a8"/>
                 </svg>
-
                 <span class="brand-name">Cílindro</span>
             </a>
-
-            <span class="brand-slogan">
-                Gestão nutricional sem arestas.
-            </span>
+            <span class="brand-slogan">Gestão nutricional sem arestas.</span>
         </div>
     </header>
 
-    <div class="page-head">
-        <div class="container">
-            <h1>Pacientes</h1>
+    <main class="container dashboard-main">
+        <section class="dashboard-intro" aria-labelledby="dashboard-title">
+            <h1 id="dashboard-title">Gestão nutricional</h1>
+            <p>Selecione uma área para acessar as funcionalidades do sistema.</p>
+        </section>
 
-            <button id="btn-novo" type="button">
-                + Novo paciente
-            </button>
-        </div>
-    </div>
+        <section class="management-grid" aria-label="Áreas de gestão">
+            <article class="management-card patients-card">
+                <span class="card-kicker">Área 01</span>
+                <h2>Gestão de pacientes</h2>
+                <p>Cadastre, consulte, edite e organize os dados dos pacientes. Criar plano para o paciente também fica disponível na gestão de cada cadastro.</p>
+                <a class="card-action" href="pacientes.html">Acessar gestão de pacientes</a>
+            </article>
 
-    <main class="container site-main">
-
-        <p id="status"></p>
-
-        <!-- Busca de pacientes -->
-        <div style="margin: 15px 0;">
-            <label for="buscar-paciente">
-                Buscar paciente pelo nome
-            </label>
-
-            <input
-                type="search"
-                id="buscar-paciente"
-                placeholder="Digite o nome do paciente..."
-                style="width: 100%; max-width: 450px;"
-            >
-        </div>
-
-        
-        <div class="panel">
-            <table class="tabela">
-                <thead>
-                    <tr>
-                        <th>Nome</th>
-                        <th>Endereço</th>
-                        <th>Data de criação</th>
-                    </tr>
-                </thead>
-
-                <tbody id="pacientes-body">
-                </tbody>
-            </table>
-        </div>
-
+            <article class="management-card plans-card">
+                <span class="card-kicker">Área 02</span>
+                <h2>Gestão de plano alimentar</h2>
+                <p>Consulte os pacientes, visualize seus planos e gerencie cada plano alimentar.</p>
+                <a class="card-action" href="gestao-planos.html">Acessar gestão do plano</a>
+            </article>
+        </section>
     </main>
 
     <footer class="site-footer">
@@ -86,93 +57,5 @@
     </footer>
 
     
-    <dialog id="dlg">
-        <form id="form" method="dialog">
-
-            <h2 id="dlg-titulo">Novo paciente</h2>
-
-            <label>
-                Nome
-                <input name="name" required>
-            </label>
-
-            <label>
-                Endereço
-                <input name="city" required>
-            </label>
-
-           
-            <label>
-                Foto do paciente (opcional)
-
-                <div style="display: flex; gap: 8px; align-items: center;">
-                    <input
-                        name="avatar"
-                        type="text"
-                        placeholder="Selecione uma foto..."
-                        readonly
-                    >
-
-                    <button
-                        type="button"
-                        id="btn-escolher-foto"
-                        class="sec"
-                    >
-                        Procurar
-                    </button>
-                </div>
-
-                <input
-                    type="file"
-                    id="arquivo-foto"
-                    accept="image/png, image/jpeg, image/webp"
-                    hidden
-                >
-            </label>
-
-            <label>
-                Preferência de pagamento
-
-                <input
-                    name="preferenciadepagamento"
-                    list="formas-pagamento"
-                >
-
-                <datalist id="formas-pagamento">
-                    <option value="Pix"></option>
-                    <option value="Cartão de crédito"></option>
-                    <option value="Cartão de débito"></option>
-                    <option value="Dinheiro"></option>
-                    <option value="Boleto"></option>
-                </datalist>
-            </label>
-
-            <label>
-                Observações
-                <textarea name="Obs" rows="3"></textarea>
-            </label>
-
-            <div class="form-acoes">
-                <button
-                    type="button"
-                    id="btn-cancelar"
-                    class="sec"
-                >
-                    Cancelar
-                </button>
-
-                <button
-                    type="submit"
-                    id="btn-salvar"
-                >
-                    Salvar
-                </button>
-            </div>
-
-        </form>
-    </dialog>
-
-    <script type="module" src="../scripts/app.js"></script>
-
 </body>
 </html>

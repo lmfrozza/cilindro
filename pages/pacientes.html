@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de pacientes | Cílindro</title>
+
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="index.html">
+                <svg class="logo" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M4 8v16c0 2.8 5 5 12 5s12-2.2 12-5V8z" fill="#3c9d4e"/>
+                    <path d="M4 8v16c0 2.8 5 5 12 5V8z" fill="#2b7a3a" opacity=".45"/>
+                    <ellipse cx="16" cy="8" rx="12" ry="5" fill="#9be0a8"/>
+                </svg>
+
+                <span class="brand-name">Cílindro</span>
+            </a>
+
+            <span class="brand-slogan">
+                Gestão nutricional sem arestas.
+            </span>
+        </div>
+    </header>
+
+    <div class="page-head">
+        <div class="container">
+            <div>
+                <p class="breadcrumb"><a href="index.html">&larr; Voltar ao menu principal</a></p>
+                <h1>Gestão de pacientes</h1>
+            </div>
+
+            <button id="btn-novo" type="button">
+                + Novo paciente
+            </button>
+        </div>
+    </div>
+
+    <main class="container site-main">
+
+        <p id="status" role="status"></p>
+
+        <!-- Busca de pacientes -->
+        <div style="margin: 15px 0;">
+            <label for="buscar-paciente">
+                Buscar paciente pelo nome
+            </label>
+
+            <input
+                type="search"
+                id="buscar-paciente"
+                placeholder="Digite o nome do paciente..."
+                style="width: 100%; max-width: 450px;"
+            >
+        </div>
+
+        
+        <div class="panel">
+            <table class="tabela">
+                <thead>
+                    <tr>
+                        <th scope="col">Nome</th>
+                        <th scope="col">Endereço</th>
+                        <th scope="col">Data de criação</th>
+                    </tr>
+                </thead>
+
+                <tbody id="pacientes-body">
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <strong>Cílindro</strong>
+            &middot; Gestão nutricional sem arestas.
+            &middot; &copy; 2026
+        </div>
+    </footer>
+
+    
+    <dialog id="dlg">
+        <form id="form" method="dialog">
+
+            <h2 id="dlg-titulo">Novo paciente</h2>
+
+            <label>
+                Nome
+                <input name="name" required>
+            </label>
+
+            <label>
+                Endereço
+                <input name="city" required>
+            </label>
+
+           
+            <div class="campo-foto">
+                <label for="avatar">Foto do paciente (opcional)</label>
+
+                <div class="campo-foto-linha">
+                    <input id="avatar" name="avatar" type="text" placeholder="Selecione uma foto..." readonly>
+                    <button type="button" id="btn-escolher-foto" class="sec">Procurar</button>
+                </div>
+
+                <input type="file" id="arquivo-foto" accept="image/png, image/jpeg, image/webp" hidden>
+            </div>
+
+            <label>
+                Preferência de pagamento
+
+                <input
+                    name="preferenciadepagamento"
+                    list="formas-pagamento"
+                >
+
+                <datalist id="formas-pagamento">
+                    <option value="Pix"></option>
+                    <option value="Cartão de crédito"></option>
+                    <option value="Cartão de débito"></option>
+                    <option value="Dinheiro"></option>
+                    <option value="Boleto"></option>
+                </datalist>
+            </label>
+
+            <label>
+                Observações
+                <textarea name="Obs" rows="3"></textarea>
+            </label>
+
+            <p id="erro-form" class="erro-form" role="alert"></p>
+
+            <div class="form-acoes">
+                <button
+                    type="button"
+                    id="btn-cancelar"
+                    class="sec"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    id="btn-salvar"
+                >
+                    Salvar
+                </button>
+            </div>
+
+        </form>
+    </dialog>
+
+    <script type="module" src="../scripts/app.js"></script>
+
+</body>
+</html>

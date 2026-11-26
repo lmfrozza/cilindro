@@ -10,6 +10,7 @@ const dlgTitulo = document.getElementById("dlg-titulo");
 const btnSalvar = document.getElementById("btn-salvar");
 const arquivoFoto = document.getElementById("arquivo-foto");
 const btnEscolherFoto = document.getElementById("btn-escolher-foto");
+const erroForm = document.getElementById("erro-form");
 
 btnEscolherFoto.addEventListener("click", () => {
     arquivoFoto.click();
@@ -91,7 +92,7 @@ function renderPaciente(p) {
     const acoes = document.createElement("div");
     acoes.className = "acoes";
     acoes.append(
-        button("Plano alimentar", "", () => {
+        button("Criar plano para o paciente", "", () => {
             location.href = `plano-alimentar.html?paciente=${encodeURIComponent(p.id)}`;
         }),
         button("Editar", "sec", () => abrirForm(p)),
@@ -157,6 +158,9 @@ function abrirForm(paciente = null) {
     editando = paciente;
     dlgTitulo.textContent = paciente ? "Editar paciente" : "Novo paciente";
     form.reset();
+    erroForm.textContent = "";
+    form.elements.name.setCustomValidity("");
+    form.elements.city.setCustomValidity("");
     if (paciente) {
         for (const campo of ["name", "city", "avatar", "preferenciadepagamento", "Obs"]) {
             form.elements[campo].value = paciente[campo] ?? "";
@@ -165,8 +169,14 @@ function abrirForm(paciente = null) {
     dlg.showModal();
 }
 
+let excluindo = false;
+
 async function excluir(p) {
+    if (excluindo) return;
     if (!confirm(`Excluir o paciente "${p.name}"?`)) return;
+
+    excluindo = true;
+    status.textContent = "Excluindo paciente...";
 
     try {
         await controller.deletePacient(p.id);
@@ -177,13 +187,28 @@ async function excluir(p) {
 
     } catch (err) {
         status.textContent = "Erro ao excluir paciente: " + err.message;
+
+    } finally {
+        excluindo = false;
     }
+}
+
+function campoVazio(campo, mensagem) {
+    if (campo.value.trim() !== "") return false;
+
+    campo.setCustomValidity(mensagem);
+    campo.reportValidity();
+    campo.addEventListener("input", () => campo.setCustomValidity(""), { once: true });
+    return true;
 }
 
 form.addEventListener("submit", async e => {
     e.preventDefault();
 
     const f = form.elements;
+
+    if (campoVazio(f.name, "Informe o nome do paciente.")) return;
+    if (campoVazio(f.city, "Informe o endereço do paciente.")) return;
 
     const mensagem = editando
         ? "Paciente atualizado com sucesso!"
@@ -199,7 +224,9 @@ form.addEventListener("submit", async e => {
         f.Obs.value.trim()
     );
 
+    erroForm.textContent = "";
     btnSalvar.disabled = true;
+    btnSalvar.textContent = "Salvando...";
 
     try {
         if (editando) {
@@ -213,10 +240,11 @@ form.addEventListener("submit", async e => {
         await load(mensagem);
 
     } catch (err) {
-        status.textContent = "Erro ao salvar paciente: " + err.message;
+        erroForm.textContent = "Erro ao salvar paciente: " + err.message;
 
     } finally {
         btnSalvar.disabled = false;
+        btnSalvar.textContent = "Salvar";
     }
 });
 
